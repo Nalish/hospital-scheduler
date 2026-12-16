@@ -1,0 +1,30 @@
+
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import morgan from "morgan";
+
+const app = express();
+
+// Security middleware
+app.use(helmet());
+
+// Request logging
+app.use(morgan("dev"));
+
+// Allow frontend requests
+app.use(cors());
+
+// Parse JSON request bodies
+app.use(express.json());
+
+// Basic API route
+app.get("/api/health", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Hospital Scheduler API is running",
+    timestamp: new Date().toISOString()
+  });
+});
+
+export default app;
