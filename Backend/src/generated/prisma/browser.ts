@@ -52,3 +52,13 @@ export type Appointment = Prisma.AppointmentModel
  * 
  */
 export type MedicalRecord = Prisma.MedicalRecordModel
+/**
+ * Model Prescription
+ * 
+ */
+export type Prescription = Prisma.PrescriptionModel
+/**
+ * Model PrescriptionItem
+ * 
+ */
+export type PrescriptionItem = Prisma.PrescriptionItemModel

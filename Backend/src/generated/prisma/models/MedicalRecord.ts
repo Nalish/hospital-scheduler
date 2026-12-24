@@ -222,6 +222,7 @@ export type MedicalRecordWhereInput = {
   followUpDate?: Prisma.DateTimeNullableFilter<"MedicalRecord"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"MedicalRecord"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MedicalRecord"> | Date | string
+  prescriptions?: Prisma.PrescriptionListRelationFilter
   appointment?: Prisma.XOR<Prisma.AppointmentScalarRelationFilter, Prisma.AppointmentWhereInput>
   doctor?: Prisma.XOR<Prisma.DoctorScalarRelationFilter, Prisma.DoctorWhereInput>
 }
@@ -237,6 +238,7 @@ export type MedicalRecordOrderByWithRelationInput = {
   followUpDate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  prescriptions?: Prisma.PrescriptionOrderByRelationAggregateInput
   appointment?: Prisma.AppointmentOrderByWithRelationInput
   doctor?: Prisma.DoctorOrderByWithRelationInput
 }
@@ -255,6 +257,7 @@ export type MedicalRecordWhereUniqueInput = Prisma.AtLeast<{
   followUpDate?: Prisma.DateTimeNullableFilter<"MedicalRecord"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"MedicalRecord"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"MedicalRecord"> | Date | string
+  prescriptions?: Prisma.PrescriptionListRelationFilter
   appointment?: Prisma.XOR<Prisma.AppointmentScalarRelationFilter, Prisma.AppointmentWhereInput>
   doctor?: Prisma.XOR<Prisma.DoctorScalarRelationFilter, Prisma.DoctorWhereInput>
 }, "id" | "appointmentId">
@@ -300,6 +303,7 @@ export type MedicalRecordCreateInput = {
   followUpDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutMedicalRecordInput
   appointment: Prisma.AppointmentCreateNestedOneWithoutMedicalRecordInput
   doctor: Prisma.DoctorCreateNestedOneWithoutMedicalRecordsInput
 }
@@ -315,6 +319,7 @@ export type MedicalRecordUncheckedCreateInput = {
   followUpDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutMedicalRecordInput
 }
 
 export type MedicalRecordUpdateInput = {
@@ -326,6 +331,7 @@ export type MedicalRecordUpdateInput = {
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutMedicalRecordNestedInput
   appointment?: Prisma.AppointmentUpdateOneRequiredWithoutMedicalRecordNestedInput
   doctor?: Prisma.DoctorUpdateOneRequiredWithoutMedicalRecordsNestedInput
 }
@@ -341,6 +347,7 @@ export type MedicalRecordUncheckedUpdateInput = {
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutMedicalRecordNestedInput
 }
 
 export type MedicalRecordCreateManyInput = {
@@ -434,6 +441,11 @@ export type MedicalRecordMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type MedicalRecordScalarRelationFilter = {
+  is?: Prisma.MedicalRecordWhereInput
+  isNot?: Prisma.MedicalRecordWhereInput
+}
+
 export type MedicalRecordCreateNestedManyWithoutDoctorInput = {
   create?: Prisma.XOR<Prisma.MedicalRecordCreateWithoutDoctorInput, Prisma.MedicalRecordUncheckedCreateWithoutDoctorInput> | Prisma.MedicalRecordCreateWithoutDoctorInput[] | Prisma.MedicalRecordUncheckedCreateWithoutDoctorInput[]
   connectOrCreate?: Prisma.MedicalRecordCreateOrConnectWithoutDoctorInput | Prisma.MedicalRecordCreateOrConnectWithoutDoctorInput[]
@@ -508,6 +520,20 @@ export type MedicalRecordUncheckedUpdateOneWithoutAppointmentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MedicalRecordUpdateToOneWithWhereWithoutAppointmentInput, Prisma.MedicalRecordUpdateWithoutAppointmentInput>, Prisma.MedicalRecordUncheckedUpdateWithoutAppointmentInput>
 }
 
+export type MedicalRecordCreateNestedOneWithoutPrescriptionsInput = {
+  create?: Prisma.XOR<Prisma.MedicalRecordCreateWithoutPrescriptionsInput, Prisma.MedicalRecordUncheckedCreateWithoutPrescriptionsInput>
+  connectOrCreate?: Prisma.MedicalRecordCreateOrConnectWithoutPrescriptionsInput
+  connect?: Prisma.MedicalRecordWhereUniqueInput
+}
+
+export type MedicalRecordUpdateOneRequiredWithoutPrescriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.MedicalRecordCreateWithoutPrescriptionsInput, Prisma.MedicalRecordUncheckedCreateWithoutPrescriptionsInput>
+  connectOrCreate?: Prisma.MedicalRecordCreateOrConnectWithoutPrescriptionsInput
+  upsert?: Prisma.MedicalRecordUpsertWithoutPrescriptionsInput
+  connect?: Prisma.MedicalRecordWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MedicalRecordUpdateToOneWithWhereWithoutPrescriptionsInput, Prisma.MedicalRecordUpdateWithoutPrescriptionsInput>, Prisma.MedicalRecordUncheckedUpdateWithoutPrescriptionsInput>
+}
+
 export type MedicalRecordCreateWithoutDoctorInput = {
   id?: string
   symptoms?: string | null
@@ -517,6 +543,7 @@ export type MedicalRecordCreateWithoutDoctorInput = {
   followUpDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutMedicalRecordInput
   appointment: Prisma.AppointmentCreateNestedOneWithoutMedicalRecordInput
 }
 
@@ -530,6 +557,7 @@ export type MedicalRecordUncheckedCreateWithoutDoctorInput = {
   followUpDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutMedicalRecordInput
 }
 
 export type MedicalRecordCreateOrConnectWithoutDoctorInput = {
@@ -583,6 +611,7 @@ export type MedicalRecordCreateWithoutAppointmentInput = {
   followUpDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  prescriptions?: Prisma.PrescriptionCreateNestedManyWithoutMedicalRecordInput
   doctor: Prisma.DoctorCreateNestedOneWithoutMedicalRecordsInput
 }
 
@@ -596,6 +625,7 @@ export type MedicalRecordUncheckedCreateWithoutAppointmentInput = {
   followUpDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  prescriptions?: Prisma.PrescriptionUncheckedCreateNestedManyWithoutMedicalRecordInput
 }
 
 export type MedicalRecordCreateOrConnectWithoutAppointmentInput = {
@@ -623,11 +653,81 @@ export type MedicalRecordUpdateWithoutAppointmentInput = {
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutMedicalRecordNestedInput
   doctor?: Prisma.DoctorUpdateOneRequiredWithoutMedicalRecordsNestedInput
 }
 
 export type MedicalRecordUncheckedUpdateWithoutAppointmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  doctorId?: Prisma.StringFieldUpdateOperationsInput | string
+  symptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diagnosis?: Prisma.StringFieldUpdateOperationsInput | string
+  treatment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consultationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutMedicalRecordNestedInput
+}
+
+export type MedicalRecordCreateWithoutPrescriptionsInput = {
+  id?: string
+  symptoms?: string | null
+  diagnosis: string
+  treatment?: string | null
+  consultationNotes?: string | null
+  followUpDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  appointment: Prisma.AppointmentCreateNestedOneWithoutMedicalRecordInput
+  doctor: Prisma.DoctorCreateNestedOneWithoutMedicalRecordsInput
+}
+
+export type MedicalRecordUncheckedCreateWithoutPrescriptionsInput = {
+  id?: string
+  appointmentId: string
+  doctorId: string
+  symptoms?: string | null
+  diagnosis: string
+  treatment?: string | null
+  consultationNotes?: string | null
+  followUpDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type MedicalRecordCreateOrConnectWithoutPrescriptionsInput = {
+  where: Prisma.MedicalRecordWhereUniqueInput
+  create: Prisma.XOR<Prisma.MedicalRecordCreateWithoutPrescriptionsInput, Prisma.MedicalRecordUncheckedCreateWithoutPrescriptionsInput>
+}
+
+export type MedicalRecordUpsertWithoutPrescriptionsInput = {
+  update: Prisma.XOR<Prisma.MedicalRecordUpdateWithoutPrescriptionsInput, Prisma.MedicalRecordUncheckedUpdateWithoutPrescriptionsInput>
+  create: Prisma.XOR<Prisma.MedicalRecordCreateWithoutPrescriptionsInput, Prisma.MedicalRecordUncheckedCreateWithoutPrescriptionsInput>
+  where?: Prisma.MedicalRecordWhereInput
+}
+
+export type MedicalRecordUpdateToOneWithWhereWithoutPrescriptionsInput = {
+  where?: Prisma.MedicalRecordWhereInput
+  data: Prisma.XOR<Prisma.MedicalRecordUpdateWithoutPrescriptionsInput, Prisma.MedicalRecordUncheckedUpdateWithoutPrescriptionsInput>
+}
+
+export type MedicalRecordUpdateWithoutPrescriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  symptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  diagnosis?: Prisma.StringFieldUpdateOperationsInput | string
+  treatment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consultationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  appointment?: Prisma.AppointmentUpdateOneRequiredWithoutMedicalRecordNestedInput
+  doctor?: Prisma.DoctorUpdateOneRequiredWithoutMedicalRecordsNestedInput
+}
+
+export type MedicalRecordUncheckedUpdateWithoutPrescriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  appointmentId?: Prisma.StringFieldUpdateOperationsInput | string
   doctorId?: Prisma.StringFieldUpdateOperationsInput | string
   symptoms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   diagnosis?: Prisma.StringFieldUpdateOperationsInput | string
@@ -659,6 +759,7 @@ export type MedicalRecordUpdateWithoutDoctorInput = {
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prescriptions?: Prisma.PrescriptionUpdateManyWithoutMedicalRecordNestedInput
   appointment?: Prisma.AppointmentUpdateOneRequiredWithoutMedicalRecordNestedInput
 }
 
@@ -672,6 +773,7 @@ export type MedicalRecordUncheckedUpdateWithoutDoctorInput = {
   followUpDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  prescriptions?: Prisma.PrescriptionUncheckedUpdateManyWithoutMedicalRecordNestedInput
 }
 
 export type MedicalRecordUncheckedUpdateManyWithoutDoctorInput = {
@@ -687,6 +789,35 @@ export type MedicalRecordUncheckedUpdateManyWithoutDoctorInput = {
 }
 
 
+/**
+ * Count Type MedicalRecordCountOutputType
+ */
+
+export type MedicalRecordCountOutputType = {
+  prescriptions: number
+}
+
+export type MedicalRecordCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  prescriptions?: boolean | MedicalRecordCountOutputTypeCountPrescriptionsArgs
+}
+
+/**
+ * MedicalRecordCountOutputType without action
+ */
+export type MedicalRecordCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MedicalRecordCountOutputType
+   */
+  select?: Prisma.MedicalRecordCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MedicalRecordCountOutputType without action
+ */
+export type MedicalRecordCountOutputTypeCountPrescriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PrescriptionWhereInput
+}
+
 
 export type MedicalRecordSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -699,8 +830,10 @@ export type MedicalRecordSelect<ExtArgs extends runtime.Types.Extensions.Interna
   followUpDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  prescriptions?: boolean | Prisma.MedicalRecord$prescriptionsArgs<ExtArgs>
   appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
   doctor?: boolean | Prisma.DoctorDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.MedicalRecordCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["medicalRecord"]>
 
 export type MedicalRecordSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -748,8 +881,10 @@ export type MedicalRecordSelectScalar = {
 
 export type MedicalRecordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "appointmentId" | "doctorId" | "symptoms" | "diagnosis" | "treatment" | "consultationNotes" | "followUpDate" | "createdAt" | "updatedAt", ExtArgs["result"]["medicalRecord"]>
 export type MedicalRecordInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  prescriptions?: boolean | Prisma.MedicalRecord$prescriptionsArgs<ExtArgs>
   appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
   doctor?: boolean | Prisma.DoctorDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.MedicalRecordCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MedicalRecordIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   appointment?: boolean | Prisma.AppointmentDefaultArgs<ExtArgs>
@@ -763,6 +898,7 @@ export type MedicalRecordIncludeUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type $MedicalRecordPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "MedicalRecord"
   objects: {
+    prescriptions: Prisma.$PrescriptionPayload<ExtArgs>[]
     appointment: Prisma.$AppointmentPayload<ExtArgs>
     doctor: Prisma.$DoctorPayload<ExtArgs>
   }
@@ -1171,6 +1307,7 @@ readonly fields: MedicalRecordFieldRefs;
  */
 export interface Prisma__MedicalRecordClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  prescriptions<T extends Prisma.MedicalRecord$prescriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MedicalRecord$prescriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrescriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   appointment<T extends Prisma.AppointmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AppointmentDefaultArgs<ExtArgs>>): Prisma.Prisma__AppointmentClient<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   doctor<T extends Prisma.DoctorDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DoctorDefaultArgs<ExtArgs>>): Prisma.Prisma__DoctorClient<runtime.Types.Result.GetResult<Prisma.$DoctorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1610,6 +1747,30 @@ export type MedicalRecordDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many MedicalRecords to delete.
    */
   limit?: number
+}
+
+/**
+ * MedicalRecord.prescriptions
+ */
+export type MedicalRecord$prescriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Prescription
+   */
+  select?: Prisma.PrescriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Prescription
+   */
+  omit?: Prisma.PrescriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PrescriptionInclude<ExtArgs> | null
+  where?: Prisma.PrescriptionWhereInput
+  orderBy?: Prisma.PrescriptionOrderByWithRelationInput | Prisma.PrescriptionOrderByWithRelationInput[]
+  cursor?: Prisma.PrescriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PrescriptionScalarFieldEnum | Prisma.PrescriptionScalarFieldEnum[]
 }
 
 /**

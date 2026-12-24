@@ -27,6 +27,12 @@ enum AppointmentStatus {
   RESCHEDULED
 }
 
+enum PrescriptionStatus {
+  ACTIVE
+  CANCELLED
+  COMPLETED
+}
+
 // -------------------------
 // USER
 // -------------------------
@@ -102,7 +108,8 @@ model Doctor {
   department   Department          @relation(fields: [departmentId], references: [id])
   availability DoctorAvailability[]
   appointments Appointment[]
-medicalRecords MedicalRecord[]
+  medicalRecords MedicalRecord[]
+  prescriptions Prescription[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -173,12 +180,48 @@ model MedicalRecord {
   treatment         String?
   consultationNotes String?
   followUpDate      DateTime?
+  prescriptions Prescription[]
 
-appointment Appointment @relation(fields: [appointmentId], references: [id])
+  appointment Appointment @relation(fields: [appointmentId], references: [id])
 
-doctor Doctor @relation(fields: [doctorId], references: [id])
+  doctor Doctor @relation(fields: [doctorId], references: [id])
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([doctorId])
+}
+
+model Prescription {
+  id             String             @id @default(uuid())
+  medicalRecordId String
+  doctorId       String
+  status         PrescriptionStatus @default(ACTIVE)
+  notes          String?
+
+  medicalRecord MedicalRecord    @relation(fields: [medicalRecordId], references: [id])
+  doctor        Doctor           @relation(fields: [doctorId], references: [id])
+  items         PrescriptionItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([medicalRecordId])
+  @@index([doctorId])
+}
+
+model PrescriptionItem {
+  id             String @id @default(uuid())
+  prescriptionId String
+  medicationName String
+  dosage         String
+  frequency      String
+  duration       String
+  instructions   String?
+
+  prescription Prescription @relation(fields: [prescriptionId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([prescriptionId])
 }
