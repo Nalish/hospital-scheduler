@@ -222,6 +222,7 @@ export type UserWhereInput = {
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  receivedPayments?: Prisma.PaymentListRelationFilter
   patientProfile?: Prisma.XOR<Prisma.PatientNullableScalarRelationFilter, Prisma.PatientWhereInput> | null
   doctorProfile?: Prisma.XOR<Prisma.DoctorNullableScalarRelationFilter, Prisma.DoctorWhereInput> | null
   reviewedAppointments?: Prisma.AppointmentListRelationFilter
@@ -238,6 +239,7 @@ export type UserOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  receivedPayments?: Prisma.PaymentOrderByRelationAggregateInput
   patientProfile?: Prisma.PatientOrderByWithRelationInput
   doctorProfile?: Prisma.DoctorOrderByWithRelationInput
   reviewedAppointments?: Prisma.AppointmentOrderByRelationAggregateInput
@@ -257,6 +259,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  receivedPayments?: Prisma.PaymentListRelationFilter
   patientProfile?: Prisma.XOR<Prisma.PatientNullableScalarRelationFilter, Prisma.PatientWhereInput> | null
   doctorProfile?: Prisma.XOR<Prisma.DoctorNullableScalarRelationFilter, Prisma.DoctorWhereInput> | null
   reviewedAppointments?: Prisma.AppointmentListRelationFilter
@@ -305,6 +308,7 @@ export type UserCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
   patientProfile?: Prisma.PatientCreateNestedOneWithoutUserInput
   doctorProfile?: Prisma.DoctorCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentCreateNestedManyWithoutReviewedByInput
@@ -321,6 +325,7 @@ export type UserUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
   patientProfile?: Prisma.PatientUncheckedCreateNestedOneWithoutUserInput
   doctorProfile?: Prisma.DoctorUncheckedCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutReviewedByInput
@@ -337,6 +342,7 @@ export type UserUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
   patientProfile?: Prisma.PatientUpdateOneWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUpdateManyWithoutReviewedByNestedInput
@@ -353,6 +359,7 @@ export type UserUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
   patientProfile?: Prisma.PatientUncheckedUpdateOneWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUncheckedUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -510,6 +517,20 @@ export type UserUpdateOneWithoutReviewedAppointmentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedAppointmentsInput, Prisma.UserUpdateWithoutReviewedAppointmentsInput>, Prisma.UserUncheckedUpdateWithoutReviewedAppointmentsInput>
 }
 
+export type UserCreateNestedOneWithoutReceivedPaymentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedPaymentsInput, Prisma.UserUncheckedCreateWithoutReceivedPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedPaymentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReceivedPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedPaymentsInput, Prisma.UserUncheckedCreateWithoutReceivedPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedPaymentsInput
+  upsert?: Prisma.UserUpsertWithoutReceivedPaymentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedPaymentsInput, Prisma.UserUpdateWithoutReceivedPaymentsInput>, Prisma.UserUncheckedUpdateWithoutReceivedPaymentsInput>
+}
+
 export type UserCreateWithoutPatientProfileInput = {
   id?: string
   firstName: string
@@ -521,6 +542,7 @@ export type UserCreateWithoutPatientProfileInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
   doctorProfile?: Prisma.DoctorCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentCreateNestedManyWithoutReviewedByInput
 }
@@ -536,6 +558,7 @@ export type UserUncheckedCreateWithoutPatientProfileInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
   doctorProfile?: Prisma.DoctorUncheckedCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutReviewedByInput
 }
@@ -567,6 +590,7 @@ export type UserUpdateWithoutPatientProfileInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
   doctorProfile?: Prisma.DoctorUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUpdateManyWithoutReviewedByNestedInput
 }
@@ -582,6 +606,7 @@ export type UserUncheckedUpdateWithoutPatientProfileInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
   doctorProfile?: Prisma.DoctorUncheckedUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutReviewedByNestedInput
 }
@@ -597,6 +622,7 @@ export type UserCreateWithoutDoctorProfileInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
   patientProfile?: Prisma.PatientCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentCreateNestedManyWithoutReviewedByInput
 }
@@ -612,6 +638,7 @@ export type UserUncheckedCreateWithoutDoctorProfileInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
   patientProfile?: Prisma.PatientUncheckedCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutReviewedByInput
 }
@@ -643,6 +670,7 @@ export type UserUpdateWithoutDoctorProfileInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
   patientProfile?: Prisma.PatientUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUpdateManyWithoutReviewedByNestedInput
 }
@@ -658,6 +686,7 @@ export type UserUncheckedUpdateWithoutDoctorProfileInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
   patientProfile?: Prisma.PatientUncheckedUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutReviewedByNestedInput
 }
@@ -673,6 +702,7 @@ export type UserCreateWithoutReviewedAppointmentsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
   patientProfile?: Prisma.PatientCreateNestedOneWithoutUserInput
   doctorProfile?: Prisma.DoctorCreateNestedOneWithoutUserInput
 }
@@ -688,6 +718,7 @@ export type UserUncheckedCreateWithoutReviewedAppointmentsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
   patientProfile?: Prisma.PatientUncheckedCreateNestedOneWithoutUserInput
   doctorProfile?: Prisma.DoctorUncheckedCreateNestedOneWithoutUserInput
 }
@@ -719,6 +750,7 @@ export type UserUpdateWithoutReviewedAppointmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
   patientProfile?: Prisma.PatientUpdateOneWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUpdateOneWithoutUserNestedInput
 }
@@ -734,8 +766,89 @@ export type UserUncheckedUpdateWithoutReviewedAppointmentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
   patientProfile?: Prisma.PatientUncheckedUpdateOneWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReceivedPaymentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientProfile?: Prisma.PatientCreateNestedOneWithoutUserInput
+  doctorProfile?: Prisma.DoctorCreateNestedOneWithoutUserInput
+  reviewedAppointments?: Prisma.AppointmentCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  patientProfile?: Prisma.PatientUncheckedCreateNestedOneWithoutUserInput
+  doctorProfile?: Prisma.DoctorUncheckedCreateNestedOneWithoutUserInput
+  reviewedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutReceivedPaymentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedPaymentsInput, Prisma.UserUncheckedCreateWithoutReceivedPaymentsInput>
+}
+
+export type UserUpsertWithoutReceivedPaymentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReceivedPaymentsInput, Prisma.UserUncheckedUpdateWithoutReceivedPaymentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedPaymentsInput, Prisma.UserUncheckedCreateWithoutReceivedPaymentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReceivedPaymentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReceivedPaymentsInput, Prisma.UserUncheckedUpdateWithoutReceivedPaymentsInput>
+}
+
+export type UserUpdateWithoutReceivedPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientProfile?: Prisma.PatientUpdateOneWithoutUserNestedInput
+  doctorProfile?: Prisma.DoctorUpdateOneWithoutUserNestedInput
+  reviewedAppointments?: Prisma.AppointmentUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  patientProfile?: Prisma.PatientUncheckedUpdateOneWithoutUserNestedInput
+  doctorProfile?: Prisma.DoctorUncheckedUpdateOneWithoutUserNestedInput
+  reviewedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 
@@ -744,10 +857,12 @@ export type UserUncheckedUpdateWithoutReviewedAppointmentsInput = {
  */
 
 export type UserCountOutputType = {
+  receivedPayments: number
   reviewedAppointments: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  receivedPayments?: boolean | UserCountOutputTypeCountReceivedPaymentsArgs
   reviewedAppointments?: boolean | UserCountOutputTypeCountReviewedAppointmentsArgs
 }
 
@@ -759,6 +874,13 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReceivedPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentWhereInput
 }
 
 /**
@@ -780,6 +902,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  receivedPayments?: boolean | Prisma.User$receivedPaymentsArgs<ExtArgs>
   patientProfile?: boolean | Prisma.User$patientProfileArgs<ExtArgs>
   doctorProfile?: boolean | Prisma.User$doctorProfileArgs<ExtArgs>
   reviewedAppointments?: boolean | Prisma.User$reviewedAppointmentsArgs<ExtArgs>
@@ -827,6 +950,7 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "phone" | "passwordHash" | "role" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  receivedPayments?: boolean | Prisma.User$receivedPaymentsArgs<ExtArgs>
   patientProfile?: boolean | Prisma.User$patientProfileArgs<ExtArgs>
   doctorProfile?: boolean | Prisma.User$doctorProfileArgs<ExtArgs>
   reviewedAppointments?: boolean | Prisma.User$reviewedAppointmentsArgs<ExtArgs>
@@ -838,6 +962,7 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    receivedPayments: Prisma.$PaymentPayload<ExtArgs>[]
     patientProfile: Prisma.$PatientPayload<ExtArgs> | null
     doctorProfile: Prisma.$DoctorPayload<ExtArgs> | null
     reviewedAppointments: Prisma.$AppointmentPayload<ExtArgs>[]
@@ -1247,6 +1372,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  receivedPayments<T extends Prisma.User$receivedPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   patientProfile<T extends Prisma.User$patientProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$patientProfileArgs<ExtArgs>>): Prisma.Prisma__PatientClient<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   doctorProfile<T extends Prisma.User$doctorProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$doctorProfileArgs<ExtArgs>>): Prisma.Prisma__DoctorClient<runtime.Types.Result.GetResult<Prisma.$DoctorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reviewedAppointments<T extends Prisma.User$reviewedAppointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedAppointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1679,6 +1805,30 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.receivedPayments
+ */
+export type User$receivedPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payment
+   */
+  select?: Prisma.PaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payment
+   */
+  omit?: Prisma.PaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentInclude<ExtArgs> | null
+  where?: Prisma.PaymentWhereInput
+  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
 }
 
 /**

@@ -62,3 +62,18 @@ export type Prescription = Prisma.PrescriptionModel
  * 
  */
 export type PrescriptionItem = Prisma.PrescriptionItemModel
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = Prisma.InvoiceModel
+/**
+ * Model InvoiceItem
+ * 
+ */
+export type InvoiceItem = Prisma.InvoiceItemModel
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel

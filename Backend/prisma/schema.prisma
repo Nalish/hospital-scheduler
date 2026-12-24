@@ -33,6 +33,20 @@ enum PrescriptionStatus {
   COMPLETED
 }
 
+enum InvoiceStatus {
+  PENDING
+  PARTIALLY_PAID
+  PAID
+  OVERDUE
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH
+  MPESA
+  BANK_TRANSFER
+}
+
 // -------------------------
 // USER
 // -------------------------
@@ -46,6 +60,7 @@ model User {
   passwordHash String
   role         UserRole
   isActive     Boolean  @default(true)
+  receivedPayments Payment[]
 
   patientProfile Patient?
   doctorProfile  Doctor?
@@ -66,9 +81,10 @@ model Patient {
   dateOfBirth DateTime?
   address     String?
   emergencyContact String?
-
+  
   user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   appointments Appointment[]
+  invoices Invoice[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -151,6 +167,7 @@ model Appointment {
   notes       String?
   reviewedById String?
   medicalRecord MedicalRecord?
+  invoice Invoice?
 
   patient Patient @relation(fields: [patientId], references: [id])
   doctor  Doctor  @relation(fields: [doctorId], references: [id])
@@ -224,4 +241,62 @@ model PrescriptionItem {
   updatedAt DateTime @updatedAt
 
   @@index([prescriptionId])
+}
+
+model Invoice {
+  id            String        @id @default(uuid())
+  invoiceNumber String        @unique
+  patientId     String
+  appointmentId String?       @unique
+  totalAmount   Decimal       @db.Decimal(10, 2)
+  amountPaid    Decimal       @default(0) @db.Decimal(10, 2)
+  balance       Decimal       @db.Decimal(10, 2)
+  status        InvoiceStatus @default(PENDING)
+  dueDate       DateTime?
+  notes         String?
+
+  patient     Patient      @relation(fields: [patientId], references: [id])
+  appointment Appointment? @relation(fields: [appointmentId], references: [id])
+  items       InvoiceItem[]
+  payments    Payment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([patientId])
+  @@index([status])
+}
+
+model InvoiceItem {
+  id          String  @id @default(uuid())
+  invoiceId   String
+  description String
+  quantity    Int     @default(1)
+  unitPrice   Decimal @db.Decimal(10, 2)
+  total       Decimal @db.Decimal(10, 2)
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([invoiceId])
+}
+
+model Payment {
+  id              String        @id @default(uuid())
+  invoiceId       String
+  amount          Decimal       @db.Decimal(10, 2)
+  method          PaymentMethod
+  referenceNumber String?
+  receivedById    String
+  notes           String?
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+  receivedBy User @relation(fields: [receivedById], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([invoiceId])
+  @@index([receivedById])
 }
