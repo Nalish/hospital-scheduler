@@ -13,6 +13,7 @@ import medicalRecordRoutes from "./routes/medical-record.routes.js";
 import prescriptionRoutes from "./routes/prescription.routes.js";
 import billingRoutes from "./routes/billing.routes.js";
 import notificationRoutes from "./routes/notification.routes.js";
+import reportRoutes from "./routes/report.routes.js";
 
 const app = express();
 
@@ -46,5 +47,7 @@ app.use("/api/medical-records", medicalRecordRoutes);
 app.use("/api/prescriptions", prescriptionRoutes);
 app.use("/api/billing", billingRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/reports", reportRoutes);
+
 
 export default app;
