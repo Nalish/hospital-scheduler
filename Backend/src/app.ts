@@ -9,6 +9,7 @@ import departmentRoutes from "./routes/department.routes.js";
 import doctorRoutes from "./routes/doctor.routes.js";
 import availabilityRoutes from "./routes/availability.routes.js";
 import appointmentRoutes from "./routes/appointment.routes.js";
+import medicalRecordRoutes from "./routes/medical-record.routes.js";
 
 
 const app = express();
@@ -39,5 +40,6 @@ app.use("/api/departments", departmentRoutes);
 app.use("/api/doctors", doctorRoutes);
 app.use("/api/availability", availabilityRoutes);
 app.use("/api/appointments", appointmentRoutes);
+app.use("/api/medical-records", medicalRecordRoutes);
 
 export default app;

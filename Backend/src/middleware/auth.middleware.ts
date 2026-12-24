@@ -4,12 +4,7 @@ import jwt from "jsonwebtoken";
 import { prisma } from "../config/database.js";
 import type { Secret } from "jsonwebtoken";
 
-export interface AuthRequest extends Request {
-  user?: {
-    id: string;
-    role: "PATIENT" | "DOCTOR" | "ADMIN";
-  };
-}
+
 
 const JWT_SECRET: Secret = process.env.JWT_SECRET || "";
 
@@ -18,7 +13,7 @@ if (!JWT_SECRET) {
 }
 
 export async function authenticate(
-  req: AuthRequest,
+  req: Request,
   res: Response,
   next: NextFunction
 ) {
@@ -63,10 +58,11 @@ export async function authenticate(
       });
     }
 
-    req.user = {
-      id: user.id,
-      role: user.role
-    };
+ req.user = {
+  id: user.id,
+  userId: user.id,
+  role: user.role
+};
 
     next();
   } catch (error) {
@@ -81,7 +77,7 @@ export async function authenticate(
 
 export function authorize(...roles: Array<"PATIENT" | "DOCTOR" | "ADMIN">) {
   return (
-    req: AuthRequest,
+    req: Request,
     res: Response,
     next: NextFunction
   ) => {

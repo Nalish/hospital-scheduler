@@ -11,7 +11,7 @@ router.get("/me", authenticate, (req, res) => {
   res.status(200).json({
     success: true,
     message: "Authenticated successfully",
-    user: (req as import("../middleware/auth.middleware.js").AuthRequest).user
+    user: req.user
   });
 });
 

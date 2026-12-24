@@ -102,6 +102,7 @@ model Doctor {
   department   Department          @relation(fields: [departmentId], references: [id])
   availability DoctorAvailability[]
   appointments Appointment[]
+medicalRecords MedicalRecord[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -142,6 +143,7 @@ model Appointment {
   reason      String?
   notes       String?
   reviewedById String?
+  medicalRecord MedicalRecord?
 
   patient Patient @relation(fields: [patientId], references: [id])
   doctor  Doctor  @relation(fields: [doctorId], references: [id])
@@ -155,4 +157,28 @@ model Appointment {
   @@index([patientId])
   @@index([doctorId, startAt])
   @@index([status])
+}
+
+// -------------------------
+// MEDICAL RECORD
+// -------------------------
+
+model MedicalRecord {
+  id                String   @id @default(uuid())
+  appointmentId     String   @unique
+  doctorId          String
+
+  symptoms          String?
+  diagnosis         String
+  treatment         String?
+  consultationNotes String?
+  followUpDate      DateTime?
+
+appointment Appointment @relation(fields: [appointmentId], references: [id])
+
+doctor Doctor @relation(fields: [doctorId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([doctorId])
 }

@@ -56,7 +56,8 @@ export const ModelName = {
   Department: 'Department',
   Doctor: 'Doctor',
   DoctorAvailability: 'DoctorAvailability',
-  Appointment: 'Appointment'
+  Appointment: 'Appointment',
+  MedicalRecord: 'MedicalRecord'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -162,6 +163,22 @@ export const AppointmentScalarFieldEnum = {
 } as const
 
 export type AppointmentScalarFieldEnum = (typeof AppointmentScalarFieldEnum)[keyof typeof AppointmentScalarFieldEnum]
+
+
+export const MedicalRecordScalarFieldEnum = {
+  id: 'id',
+  appointmentId: 'appointmentId',
+  doctorId: 'doctorId',
+  symptoms: 'symptoms',
+  diagnosis: 'diagnosis',
+  treatment: 'treatment',
+  consultationNotes: 'consultationNotes',
+  followUpDate: 'followUpDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MedicalRecordScalarFieldEnum = (typeof MedicalRecordScalarFieldEnum)[keyof typeof MedicalRecordScalarFieldEnum]
 
 
 export const SortOrder = {

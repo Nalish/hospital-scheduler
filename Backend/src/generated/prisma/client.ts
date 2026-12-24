@@ -71,3 +71,8 @@ export type DoctorAvailability = Prisma.DoctorAvailabilityModel
  * 
  */
 export type Appointment = Prisma.AppointmentModel
+/**
+ * Model MedicalRecord
+ * 
+ */
+export type MedicalRecord = Prisma.MedicalRecordModel
