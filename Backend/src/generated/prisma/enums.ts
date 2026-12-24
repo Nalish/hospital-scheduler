@@ -57,3 +57,13 @@ export const PaymentMethod = {
 } as const
 
 export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
+export const NotificationType = {
+  APPOINTMENT: 'APPOINTMENT',
+  PRESCRIPTION: 'PRESCRIPTION',
+  BILLING: 'BILLING',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

@@ -223,6 +223,7 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   receivedPayments?: Prisma.PaymentListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
   patientProfile?: Prisma.XOR<Prisma.PatientNullableScalarRelationFilter, Prisma.PatientWhereInput> | null
   doctorProfile?: Prisma.XOR<Prisma.DoctorNullableScalarRelationFilter, Prisma.DoctorWhereInput> | null
   reviewedAppointments?: Prisma.AppointmentListRelationFilter
@@ -240,6 +241,7 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   receivedPayments?: Prisma.PaymentOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
   patientProfile?: Prisma.PatientOrderByWithRelationInput
   doctorProfile?: Prisma.DoctorOrderByWithRelationInput
   reviewedAppointments?: Prisma.AppointmentOrderByRelationAggregateInput
@@ -260,6 +262,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   receivedPayments?: Prisma.PaymentListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
   patientProfile?: Prisma.XOR<Prisma.PatientNullableScalarRelationFilter, Prisma.PatientWhereInput> | null
   doctorProfile?: Prisma.XOR<Prisma.DoctorNullableScalarRelationFilter, Prisma.DoctorWhereInput> | null
   reviewedAppointments?: Prisma.AppointmentListRelationFilter
@@ -309,6 +312,7 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   patientProfile?: Prisma.PatientCreateNestedOneWithoutUserInput
   doctorProfile?: Prisma.DoctorCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentCreateNestedManyWithoutReviewedByInput
@@ -326,6 +330,7 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   patientProfile?: Prisma.PatientUncheckedCreateNestedOneWithoutUserInput
   doctorProfile?: Prisma.DoctorUncheckedCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutReviewedByInput
@@ -343,6 +348,7 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receivedPayments?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   patientProfile?: Prisma.PatientUpdateOneWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUpdateManyWithoutReviewedByNestedInput
@@ -360,6 +366,7 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   patientProfile?: Prisma.PatientUncheckedUpdateOneWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUncheckedUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -531,6 +538,20 @@ export type UserUpdateOneRequiredWithoutReceivedPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedPaymentsInput, Prisma.UserUpdateWithoutReceivedPaymentsInput>, Prisma.UserUncheckedUpdateWithoutReceivedPaymentsInput>
 }
 
+export type UserCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.UserUpsertWithoutNotificationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
 export type UserCreateWithoutPatientProfileInput = {
   id?: string
   firstName: string
@@ -543,6 +564,7 @@ export type UserCreateWithoutPatientProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   doctorProfile?: Prisma.DoctorCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentCreateNestedManyWithoutReviewedByInput
 }
@@ -559,6 +581,7 @@ export type UserUncheckedCreateWithoutPatientProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   doctorProfile?: Prisma.DoctorUncheckedCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutReviewedByInput
 }
@@ -591,6 +614,7 @@ export type UserUpdateWithoutPatientProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receivedPayments?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUpdateManyWithoutReviewedByNestedInput
 }
@@ -607,6 +631,7 @@ export type UserUncheckedUpdateWithoutPatientProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUncheckedUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutReviewedByNestedInput
 }
@@ -623,6 +648,7 @@ export type UserCreateWithoutDoctorProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   patientProfile?: Prisma.PatientCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentCreateNestedManyWithoutReviewedByInput
 }
@@ -639,6 +665,7 @@ export type UserUncheckedCreateWithoutDoctorProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   patientProfile?: Prisma.PatientUncheckedCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutReviewedByInput
 }
@@ -671,6 +698,7 @@ export type UserUpdateWithoutDoctorProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receivedPayments?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   patientProfile?: Prisma.PatientUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUpdateManyWithoutReviewedByNestedInput
 }
@@ -687,6 +715,7 @@ export type UserUncheckedUpdateWithoutDoctorProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   patientProfile?: Prisma.PatientUncheckedUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutReviewedByNestedInput
 }
@@ -703,6 +732,7 @@ export type UserCreateWithoutReviewedAppointmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   patientProfile?: Prisma.PatientCreateNestedOneWithoutUserInput
   doctorProfile?: Prisma.DoctorCreateNestedOneWithoutUserInput
 }
@@ -719,6 +749,7 @@ export type UserUncheckedCreateWithoutReviewedAppointmentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   patientProfile?: Prisma.PatientUncheckedCreateNestedOneWithoutUserInput
   doctorProfile?: Prisma.DoctorUncheckedCreateNestedOneWithoutUserInput
 }
@@ -751,6 +782,7 @@ export type UserUpdateWithoutReviewedAppointmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receivedPayments?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   patientProfile?: Prisma.PatientUpdateOneWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUpdateOneWithoutUserNestedInput
 }
@@ -767,6 +799,7 @@ export type UserUncheckedUpdateWithoutReviewedAppointmentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   patientProfile?: Prisma.PatientUncheckedUpdateOneWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUncheckedUpdateOneWithoutUserNestedInput
 }
@@ -782,6 +815,7 @@ export type UserCreateWithoutReceivedPaymentsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   patientProfile?: Prisma.PatientCreateNestedOneWithoutUserInput
   doctorProfile?: Prisma.DoctorCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentCreateNestedManyWithoutReviewedByInput
@@ -798,6 +832,7 @@ export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   patientProfile?: Prisma.PatientUncheckedCreateNestedOneWithoutUserInput
   doctorProfile?: Prisma.DoctorUncheckedCreateNestedOneWithoutUserInput
   reviewedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutReviewedByInput
@@ -830,6 +865,7 @@ export type UserUpdateWithoutReceivedPaymentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   patientProfile?: Prisma.PatientUpdateOneWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUpdateManyWithoutReviewedByNestedInput
@@ -846,6 +882,91 @@ export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  patientProfile?: Prisma.PatientUncheckedUpdateOneWithoutUserNestedInput
+  doctorProfile?: Prisma.DoctorUncheckedUpdateOneWithoutUserNestedInput
+  reviewedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutNotificationsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
+  patientProfile?: Prisma.PatientCreateNestedOneWithoutUserInput
+  doctorProfile?: Prisma.DoctorCreateNestedOneWithoutUserInput
+  reviewedAppointments?: Prisma.AppointmentCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role: $Enums.UserRole
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+  patientProfile?: Prisma.PatientUncheckedCreateNestedOneWithoutUserInput
+  doctorProfile?: Prisma.DoctorUncheckedCreateNestedOneWithoutUserInput
+  reviewedAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+}
+
+export type UserUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutNotificationsInput, Prisma.UserUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutNotificationsInput, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type UserUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
+  patientProfile?: Prisma.PatientUpdateOneWithoutUserNestedInput
+  doctorProfile?: Prisma.DoctorUpdateOneWithoutUserNestedInput
+  reviewedAppointments?: Prisma.AppointmentUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
   patientProfile?: Prisma.PatientUncheckedUpdateOneWithoutUserNestedInput
   doctorProfile?: Prisma.DoctorUncheckedUpdateOneWithoutUserNestedInput
   reviewedAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -858,11 +979,13 @@ export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
 
 export type UserCountOutputType = {
   receivedPayments: number
+  notifications: number
   reviewedAppointments: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   receivedPayments?: boolean | UserCountOutputTypeCountReceivedPaymentsArgs
+  notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   reviewedAppointments?: boolean | UserCountOutputTypeCountReviewedAppointmentsArgs
 }
 
@@ -886,6 +1009,13 @@ export type UserCountOutputTypeCountReceivedPaymentsArgs<ExtArgs extends runtime
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountReviewedAppointmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AppointmentWhereInput
 }
@@ -903,6 +1033,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   receivedPayments?: boolean | Prisma.User$receivedPaymentsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   patientProfile?: boolean | Prisma.User$patientProfileArgs<ExtArgs>
   doctorProfile?: boolean | Prisma.User$doctorProfileArgs<ExtArgs>
   reviewedAppointments?: boolean | Prisma.User$reviewedAppointmentsArgs<ExtArgs>
@@ -951,6 +1082,7 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "phone" | "passwordHash" | "role" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   receivedPayments?: boolean | Prisma.User$receivedPaymentsArgs<ExtArgs>
+  notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   patientProfile?: boolean | Prisma.User$patientProfileArgs<ExtArgs>
   doctorProfile?: boolean | Prisma.User$doctorProfileArgs<ExtArgs>
   reviewedAppointments?: boolean | Prisma.User$reviewedAppointmentsArgs<ExtArgs>
@@ -963,6 +1095,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     receivedPayments: Prisma.$PaymentPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
     patientProfile: Prisma.$PatientPayload<ExtArgs> | null
     doctorProfile: Prisma.$DoctorPayload<ExtArgs> | null
     reviewedAppointments: Prisma.$AppointmentPayload<ExtArgs>[]
@@ -1373,6 +1506,7 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   receivedPayments<T extends Prisma.User$receivedPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   patientProfile<T extends Prisma.User$patientProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$patientProfileArgs<ExtArgs>>): Prisma.Prisma__PatientClient<runtime.Types.Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   doctorProfile<T extends Prisma.User$doctorProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$doctorProfileArgs<ExtArgs>>): Prisma.Prisma__DoctorClient<runtime.Types.Result.GetResult<Prisma.$DoctorPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reviewedAppointments<T extends Prisma.User$reviewedAppointmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedAppointmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AppointmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1829,6 +1963,30 @@ export type User$receivedPaymentsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * User.notifications
+ */
+export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
 }
 
 /**
