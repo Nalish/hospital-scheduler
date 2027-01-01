@@ -6,6 +6,7 @@ import {
   getUser,
   editUser,
   changeUserStatus,
+  createUserAccount
 } from "../controllers/user.controller.js";
 
 import {
@@ -19,6 +20,8 @@ const router = Router();
 // Only administrators can access these endpoints
 
 router.use(authenticate, authorize("ADMIN"));
+
+router.post("/", createUserAccount);
 
 // GET ALL USERS
 router.get("/", getUsers);

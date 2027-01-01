@@ -2,11 +2,14 @@
 import { Request, Response } from "express";
 
 import {
+  createUser,
   getAllUsers,
   getUserById,
   updateUser,
   updateUserStatus,
 } from "../services/user.service.js";
+
+import { createUserSchema } from "../validators/user.validator.js";
 
 // GET ALL USERS
 export const getUsers = async (req: Request, res: Response) => {
@@ -147,3 +150,35 @@ if (typeof id !== "string") {
     });
   }
 };
+
+
+export async function createUserAccount(req: Request, res: Response) {
+  try {
+    const validation = createUserSchema.safeParse(req.body);
+
+    if (!validation.success) {
+      return res.status(400).json({
+        success: false,
+        message: "Validation failed",
+        errors: validation.error.flatten()
+      });
+    }
+
+    const user = await createUser(validation.data);
+
+    return res.status(201).json({
+      success: true,
+      message: "User created successfully",
+      data: user
+    });
+  } catch (error) {
+    const message = error instanceof Error
+      ? error.message
+      : "User creation failed";
+
+    return res.status(400).json({
+      success: false,
+      message
+    });
+  }
+}

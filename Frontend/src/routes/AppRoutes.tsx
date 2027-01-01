@@ -3,15 +3,23 @@ import {
   Routes,
   Route,
   Navigate,
+  useParams,
 } from "react-router-dom";
 
 import type { ReactNode } from "react";
 
+import { Paper, Typography } from "@mui/material";
+
 import Login from "../pages/auth/Login";
+import DashboardLayout from "../layouts/DasboardLayout";
+import DashboardHome from "../pages/dashboard/DashboardHome";
+import UsersPage from "../pages/admin/UsersPage";
+
+type UserRole = "ADMIN" | "DOCTOR" | "PATIENT";
 
 interface ProtectedRouteProps {
   children: ReactNode;
-  allowedRole: "ADMIN" | "DOCTOR" | "PATIENT";
+  allowedRole: UserRole;
 }
 
 function ProtectedRoute({
@@ -19,6 +27,7 @@ function ProtectedRoute({
   allowedRole,
 }: ProtectedRouteProps) {
   const token = localStorage.getItem("token");
+
   const user = JSON.parse(
     localStorage.getItem("user") || "null"
   );
@@ -34,12 +43,46 @@ function ProtectedRoute({
   return <>{children}</>;
 }
 
-function Dashboard({ role }: { role: string }) {
+function DashboardPage({ role }: { role: UserRole }) {
   return (
-    <div style={{ padding: "40px" }}>
-      <h1>{role} Dashboard</h1>
-      <p>Welcome to Hospital Scheduler.</p>
-    </div>
+    <ProtectedRoute allowedRole={role}>
+      <DashboardLayout role={role}>
+        <DashboardHome role={role} />
+      </DashboardLayout>
+    </ProtectedRoute>
+  );
+}
+
+function ModulePlaceholder({ role }: { role: UserRole }) {
+  const { section } = useParams();
+
+  const title = (section || "")
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+
+  return (
+    <ProtectedRoute allowedRole={role}>
+      <DashboardLayout role={role}>
+        <Paper
+          elevation={0}
+          sx={{
+            p: 4,
+            border: "1px solid #e5e7eb",
+            borderRadius: 2,
+          }}
+        >
+          <Typography variant="h4" sx={{ fontWeight: 700 }} >
+            {title}
+          </Typography>
+
+          <Typography color="text.secondary" sx={{ mt: 2 }}>
+            This module will be implemented in an upcoming
+            development phase.
+          </Typography>
+        </Paper>
+      </DashboardLayout>
+    </ProtectedRoute>
   );
 }
 
@@ -48,32 +91,47 @@ function AppRoutes() {
     <Routes>
       <Route path="/login" element={<Login />} />
 
+      {/* Administrator */}
       <Route
         path="/admin/dashboard"
-        element={
-          <ProtectedRoute allowedRole="ADMIN">
-            <Dashboard role="Administrator" />
-          </ProtectedRoute>
-        }
+        element={<DashboardPage role="ADMIN" />}
+      />
+      <Route
+        path="/admin/:section"
+        element={<ModulePlaceholder role="ADMIN" />}
       />
 
+      {/* Doctor */}
       <Route
         path="/doctor/dashboard"
+        element={<DashboardPage role="DOCTOR" />}
+      />
+      <Route
+        path="/doctor/:section"
+        element={<ModulePlaceholder role="DOCTOR" />}
+      />
+
+      {/* Patient */}
+      <Route
+        path="/patient/dashboard"
+        element={<DashboardPage role="PATIENT" />}
+      />
+      <Route
+        path="/patient/:section"
+        element={<ModulePlaceholder role="PATIENT" />}
+      />
+
+      <Route
+        path="/admin/users"
         element={
-          <ProtectedRoute allowedRole="DOCTOR">
-            <Dashboard role="Doctor" />
+          <ProtectedRoute allowedRole="ADMIN">
+            <DashboardLayout role="ADMIN">
+              <UsersPage />
+            </DashboardLayout>
           </ProtectedRoute>
         }
       />
 
-      <Route
-        path="/patient/dashboard"
-        element={
-          <ProtectedRoute allowedRole="PATIENT">
-            <Dashboard role="Patient" />
-          </ProtectedRoute>
-        }
-      />
 
       <Route
         path="/"

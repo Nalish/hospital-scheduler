@@ -1,6 +1,8 @@
 
 import { prisma } from "../config/database.js";
-
+import bcrypt from "bcrypt";
+import type { CreateUserInput } from "../validators/user.validator.js";
+import { createDoctor } from "./doctor.service.js";
 // Fields that can be updated by an administrator
 interface UpdateUserData {
   firstName?: string;
@@ -63,5 +65,78 @@ export async function updateUserStatus(
     where: { id },
     data: { isActive },
     select: userSelect,
+  });
+}
+
+export async function createUser(data: CreateUserInput) {
+  if (data.role === "DOCTOR") {
+    return createDoctor(data);
+  }
+
+  const existingUser = await prisma.user.findUnique({
+    where: { email: data.email }
+  });
+
+  if (existingUser) {
+    throw new Error("An account with this email already exists");
+  }
+
+  const passwordHash = await bcrypt.hash(data.password, 12);
+
+  if (data.role === "PATIENT") {
+    return prisma.$transaction(async (tx) => {
+      const user = await tx.user.create({
+        data: {
+          firstName: data.firstName,
+          lastName: data.lastName,
+          email: data.email,
+          phone: data.phone,
+          passwordHash,
+          role: "PATIENT"
+        }
+      });
+
+      const patient = await tx.patient.create({
+        data: {
+          userId: user.id,
+          dateOfBirth: data.dateOfBirth
+            ? new Date(data.dateOfBirth)
+            : undefined,
+          address: data.address,
+          emergencyContact: data.emergencyContact
+        }
+      });
+
+      return {
+        id: user.id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        email: user.email,
+        phone: user.phone,
+        role: user.role,
+        patientId: patient.id
+      };
+    });
+  }
+
+  return prisma.user.create({
+    data: {
+      firstName: data.firstName,
+      lastName: data.lastName,
+      email: data.email,
+      phone: data.phone,
+      passwordHash,
+      role: "ADMIN"
+    },
+    select: {
+      id: true,
+      firstName: true,
+      lastName: true,
+      email: true,
+      phone: true,
+      role: true,
+      isActive: true,
+      createdAt: true
+    }
   });
 }
