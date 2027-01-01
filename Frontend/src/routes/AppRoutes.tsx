@@ -15,6 +15,7 @@ import DashboardLayout from "../layouts/DasboardLayout";
 import DashboardHome from "../pages/dashboard/DashboardHome";
 import UsersPage from "../pages/admin/UsersPage";
 import DepartmentsPage from "../pages/admin/DepartmentsPage";
+import DoctorsPage from "../pages/admin/DoctorsPage";
 
 type UserRole = "ADMIN" | "DOCTOR" | "PATIENT";
 
@@ -119,6 +120,16 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route
+  path="/admin/doctors"
+  element={
+    <ProtectedRoute allowedRole="ADMIN">
+      <DashboardLayout role="ADMIN">
+        <DoctorsPage />
+      </DashboardLayout>
+    </ProtectedRoute>
+  }
+/>
 
       <Route
         path="/admin/:section"
