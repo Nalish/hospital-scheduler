@@ -5,7 +5,8 @@ import {
   createAvailability,
   getDoctorAvailability,
   updateAvailability,
-  updateAvailabilityStatus
+  updateAvailabilityStatus,
+  deleteAvailability
 } from "../services/availability.service.js";
 
 // Create a doctor's working schedule
@@ -77,18 +78,22 @@ export async function addAvailability(req: Request, res: Response) {
     });
   } catch (error) {
     const message =
-      error instanceof Error ? error.message : "Failed to create availability";
-
-    if (message === "Doctor not found") {
-      return res.status(404).json({ message });
-    }
+        error instanceof Error
+            ? error.message
+            : "Failed to create availability";
 
     console.error("Create availability error:", error);
 
-    return res.status(500).json({
-      message: "Failed to create doctor availability"
-    });
-  }
+    if (message === "Doctor not found") {
+        return res.status(404).json({ message });
+    }
+
+    if (message.includes("overlapping availability")) {
+        return res.status(409).json({ message });
+    }
+
+    return res.status(500).json({ message });
+}
 }
 
 // Get a doctor's working schedule
@@ -240,6 +245,42 @@ export async function changeAvailabilityStatus(req: Request, res: Response) {
 
     return res.status(500).json({
       message: "Failed to update availability status"
+    });
+  }
+}
+
+export async function removeAvailability(
+  req: Request,
+  res: Response
+) {
+  try {
+    const { id } = req.params;
+    
+      if (typeof id !== "string") {
+      return res.status(400).json({
+        message: "Invalid availability ID"
+      });
+    }
+
+    await deleteAvailability(id);
+
+    return res.status(200).json({
+      message: "Doctor availability deleted successfully"
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Failed to delete availability";
+
+    if (message === "Availability schedule not found") {
+      return res.status(404).json({ message });
+    }
+
+    console.error("Delete availability error:", error);
+
+    return res.status(500).json({
+      message: "Failed to delete doctor availability"
     });
   }
 }

@@ -4,7 +4,8 @@ import {
   addAvailability,
   getAvailability,
   editAvailability,
-  changeAvailabilityStatus
+  changeAvailabilityStatus,
+  removeAvailability
 } from "../controllers/availability.controller.js";
 
 import {
@@ -28,5 +29,7 @@ router.put("/:id", authorize("ADMIN"), editAvailability);
 
 // Admin activates or deactivates a schedule
 router.patch("/:id/status", authorize("ADMIN"), changeAvailabilityStatus);
+
+router.delete("/:id", authorize("ADMIN"), removeAvailability);
 
 export default router;

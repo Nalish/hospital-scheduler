@@ -107,9 +107,9 @@ function DoctorsPage() {
         return `KES ${Number(fee).toLocaleString()}`;
     };
 
-    const formatDate = (date: string) => {
-        return new Date(date).toLocaleDateString();
-    };
+    // const formatDate = (date: string) => {
+    //     return new Date(date).toLocaleDateString();
+    // };
 
     return (
         <Box>

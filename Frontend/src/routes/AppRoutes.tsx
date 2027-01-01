@@ -16,6 +16,7 @@ import DashboardHome from "../pages/dashboard/DashboardHome";
 import UsersPage from "../pages/admin/UsersPage";
 import DepartmentsPage from "../pages/admin/DepartmentsPage";
 import DoctorsPage from "../pages/admin/DoctorsPage";
+import AvailabilityPage from "../pages/admin/AvailabilityPage";
 
 type UserRole = "ADMIN" | "DOCTOR" | "PATIENT";
 
@@ -121,15 +122,25 @@ function AppRoutes() {
         }
       />
       <Route
-  path="/admin/doctors"
-  element={
-    <ProtectedRoute allowedRole="ADMIN">
-      <DashboardLayout role="ADMIN">
-        <DoctorsPage />
-      </DashboardLayout>
-    </ProtectedRoute>
-  }
-/>
+        path="/admin/doctors"
+        element={
+          <ProtectedRoute allowedRole="ADMIN">
+            <DashboardLayout role="ADMIN">
+              <DoctorsPage />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route 
+      path="/admin/availabilty"
+      element={
+       <ProtectedRoute allowedRole="ADMIN" >
+          <DashboardLayout role="ADMIN">
+            <AvailabilityPage/>
+          </DashboardLayout>
+       </ProtectedRoute>
+      }
+      />
 
       <Route
         path="/admin/:section"
@@ -160,7 +171,7 @@ function AppRoutes() {
         element={<ModulePlaceholder role="PATIENT" />}
       />
 
-    
+
 
 
       <Route

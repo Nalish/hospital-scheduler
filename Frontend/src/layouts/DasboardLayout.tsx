@@ -34,7 +34,8 @@ const navigation: Record<
     { label: "User Management", path: "/admin/users" },
     { label: "Departments", path: "/admin/departments" },
     { label: "Doctors", path: "/admin/doctors" },
-    { label: "Appointments", path: "/admin/appointments" },
+    { label: "Doctors Availability", path: "/admin/availabilty" },
+    {label:"Appointments",path:"/admin/appointments"},
     { label: "Medical Records", path: "/admin/medical-records" },
     { label: "Prescriptions", path: "/admin/prescriptions" },
     { label: "Billing", path: "/admin/billing" },
@@ -100,13 +101,13 @@ function DashboardLayout({
         }}
       >
         <Toolbar sx={{ justifyContent: "space-between" }}>
-          <Typography variant="h6"sx={{fontWeight:600}} >
+          <Typography variant="h6" sx={{ fontWeight: 600 }} >
             Hospital Scheduler
           </Typography>
 
           <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
             <Box sx={{ textAlign: "right" }}>
-              <Typography sx={{fontWeight:600}}variant="body2">
+              <Typography sx={{ fontWeight: 600 }} variant="body2">
                 {fullName}
               </Typography>
 
@@ -154,10 +155,10 @@ function DashboardLayout({
             <Typography
               variant="h6"
               sx={{
-                 fontWeight:700,
-              color:"primary"
+                fontWeight: 700,
+                color: "primary"
               }}
-             
+
             >
               HOSPITAL SCHEDULER
             </Typography>
@@ -169,10 +170,10 @@ function DashboardLayout({
             <Typography
               variant="overline"
               sx={{
-                color:"text.secondary",
-              fontWeight:600
+                color: "text.secondary",
+                fontWeight: 600
               }}
-              
+
             >
               MAIN MENU
             </Typography>
@@ -199,17 +200,17 @@ function DashboardLayout({
                     },
                   }}
                 >
-                <ListItemText
-  primary={item.label}
-  slotProps={{
-    primary: {
-      sx: {
-        fontSize: 14,
-        fontWeight: 600,
-      },
-    },
-  }}
-/>
+                  <ListItemText
+                    primary={item.label}
+                    slotProps={{
+                      primary: {
+                        sx: {
+                          fontSize: 14,
+                          fontWeight: 600,
+                        },
+                      },
+                    }}
+                  />
                 </ListItemButton>
               );
             })}
