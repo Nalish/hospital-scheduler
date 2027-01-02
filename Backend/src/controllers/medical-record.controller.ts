@@ -120,6 +120,7 @@ export async function getDoctorMedicalRecordsController(
 }
 
 // Get a specific medical record
+
 export async function getMedicalRecordByIdController(
   req: Request,
   res: Response
@@ -140,28 +141,17 @@ export async function getMedicalRecordByIdController(
       });
     }
 
-   getMedicalRecordById(
-  String(req.params.id),
-  userId,
-  role
-);
+    const record = await getMedicalRecordById(
+      String(req.params.id),
+      userId,
+      role
+    );
 
-   const record = await updateMedicalRecord(
-  String(req.params.id),
-  userId,
-  {
-    symptoms: req.body.symptoms,
-    diagnosis: req.body.diagnosis,
-    treatment: req.body.treatment,
-    consultationNotes: req.body.consultationNotes,
-    followUpDate: req.body.followUpDate
-  }
-);
+    return res.status(200).json({
+      message: "Medical record retrieved successfully",
+      data: record
+    });
 
-return res.status(200).json({
-  message: "Medical record updated successfully",
-  record
-});
   } catch (error) {
     return res.status(400).json({
       message: error instanceof Error
@@ -170,6 +160,7 @@ return res.status(200).json({
     });
   }
 }
+
 
 // Update a medical record
 // Update a medical record
