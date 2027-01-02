@@ -5,11 +5,8 @@ import {
   Navigate,
   useParams,
 } from "react-router-dom";
-
 import type { ReactNode } from "react";
-
 import { Paper, Typography } from "@mui/material";
-
 import Login from "../pages/auth/Login";
 import DashboardLayout from "../layouts/DasboardLayout";
 import DashboardHome from "../pages/dashboard/DashboardHome";
@@ -17,6 +14,7 @@ import UsersPage from "../pages/admin/UsersPage";
 import DepartmentsPage from "../pages/admin/DepartmentsPage";
 import DoctorsPage from "../pages/admin/DoctorsPage";
 import AvailabilityPage from "../pages/admin/AvailabilityPage";
+import AppointmentBookingsPage from "../pages/admin/AppointmentBookingsPage";
 
 type UserRole = "ADMIN" | "DOCTOR" | "PATIENT";
 
@@ -131,15 +129,25 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
-      <Route 
-      path="/admin/availabilty"
-      element={
-       <ProtectedRoute allowedRole="ADMIN" >
-          <DashboardLayout role="ADMIN">
-            <AvailabilityPage/>
-          </DashboardLayout>
-       </ProtectedRoute>
-      }
+      <Route
+        path="/admin/availabilty"
+        element={
+          <ProtectedRoute allowedRole="ADMIN" >
+            <DashboardLayout role="ADMIN">
+              <AvailabilityPage />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/appointments"
+        element={
+          <ProtectedRoute allowedRole="ADMIN" >
+            <DashboardLayout role="ADMIN">
+              <AppointmentBookingsPage />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
       />
 
       <Route
