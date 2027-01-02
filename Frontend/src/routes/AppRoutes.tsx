@@ -21,6 +21,12 @@ import PatientDepartmentsPage from "../pages/patient/PatientDepartmentsPage";
 import PatientAppointmentsPage from "../pages/patient/PatientAppointmentsPage";
 import PatientMedicalRecordsPage from "../pages/patient/PatientMedicalRecordsPage";
 import PatientPrescriptionsPage from "../pages/patient/PatientPrescriptionsPage";
+import DoctorDashboardPage from "../pages/doctor/DoctorDashboardPage";
+import DoctorAppointmentsPage from "../pages/doctor/DoctorAppointmentsPage";
+import DoctorAvailabilityPage from "../pages/doctor/DoctorAvailabilityPage";
+import DoctorMedicalRecordsPage from "../pages/doctor/DoctorMedicalRecordsPage";
+import DoctorPrescriptionsPage from "../pages/doctor/DoctorPrescriptionsPage";
+import AdminDashboardPage from "../pages/admin/AdminDashboardPage";
 
 
 type UserRole = "ADMIN" | "DOCTOR" | "PATIENT";
@@ -102,9 +108,14 @@ function AppRoutes() {
       {/* Administrator */}
       <Route
         path="/admin/dashboard"
-        element={<DashboardPage role="ADMIN" />}
+        element={
+          <ProtectedRoute allowedRole="ADMIN">
+            <DashboardLayout role="ADMIN">
+              <AdminDashboardPage/>
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
       />
-
       <Route
         path="/admin/users"
         element={
@@ -137,6 +148,49 @@ function AppRoutes() {
         }
       />
       <Route
+        path="/doctor/appointments"
+        element={
+          <ProtectedRoute allowedRole="DOCTOR">
+            <DashboardLayout role="DOCTOR">
+              <DoctorAppointmentsPage />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/doctor/availability"
+        element={
+          <ProtectedRoute allowedRole="DOCTOR">
+            <DashboardLayout role="DOCTOR">
+              <DoctorAvailabilityPage />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/doctor/medical-records"
+        element={
+          <ProtectedRoute allowedRole="DOCTOR">
+            <DashboardLayout role="DOCTOR">
+              <DoctorMedicalRecordsPage />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/doctor/prescriptions"
+        element={
+          <ProtectedRoute allowedRole="DOCTOR">
+            <DashboardLayout role="DOCTOR">
+              <DoctorPrescriptionsPage />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
         path="/admin/availabilty"
         element={
           <ProtectedRoute allowedRole="ADMIN" >
@@ -161,19 +215,19 @@ function AppRoutes() {
         path="/admin/:section"
         element={<ModulePlaceholder role="ADMIN" />}
       />
-      <Route
-        path="/admin/:section"
-        element={<ModulePlaceholder role="ADMIN" />}
-      />
+
 
       {/* Doctor */}
+
       <Route
         path="/doctor/dashboard"
-        element={<DashboardPage role="DOCTOR" />}
-      />
-      <Route
-        path="/doctor/:section"
-        element={<ModulePlaceholder role="DOCTOR" />}
+        element={
+          <ProtectedRoute allowedRole="DOCTOR">
+            <DashboardLayout role="DOCTOR">
+              <DoctorDashboardPage />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
       />
 
       {/* Patient */}
@@ -210,41 +264,43 @@ function AppRoutes() {
         }
       />
       <Route
-    path="/patient/appointments"
-    element={
-        <ProtectedRoute allowedRole="PATIENT">
+        path="/patient/appointments"
+        element={
+          <ProtectedRoute allowedRole="PATIENT">
             <DashboardLayout role="PATIENT">
-                <PatientAppointmentsPage />
+              <PatientAppointmentsPage />
             </DashboardLayout>
-        </ProtectedRoute>
-    }
-/>
-<Route
-    path="/patient/medical-records"
-    element={
-        <ProtectedRoute allowedRole="PATIENT">
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/patient/medical-records"
+        element={
+          <ProtectedRoute allowedRole="PATIENT">
             <DashboardLayout role="PATIENT">
-                <PatientMedicalRecordsPage />
+              <PatientMedicalRecordsPage />
             </DashboardLayout>
-        </ProtectedRoute>
-    }
-/>
+          </ProtectedRoute>
+        }
+      />
 
-<Route
-  path="/patient/prescriptions"
-  element={
-    <ProtectedRoute allowedRole="PATIENT">
-      <DashboardLayout role="PATIENT">
-        <PatientPrescriptionsPage />
-      </DashboardLayout>
-    </ProtectedRoute>
-  }
-/>
+      <Route
+        path="/patient/prescriptions"
+        element={
+          <ProtectedRoute allowedRole="PATIENT">
+            <DashboardLayout role="PATIENT">
+              <PatientPrescriptionsPage />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
 
       <Route
         path="/patient/:section"
         element={<ModulePlaceholder role="PATIENT" />}
       />
+
+
 
 
 

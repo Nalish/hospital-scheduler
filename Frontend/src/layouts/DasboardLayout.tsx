@@ -38,7 +38,7 @@ const navigation: Record<
     {label:"Appointments",path:"/admin/appointments"},
     { label: "Medical Records", path: "/admin/medical-records" },
     { label: "Prescriptions", path: "/admin/prescriptions" },
-    { label: "Billing", path: "/admin/billing" },
+    // { label: "Billing", path: "/admin/billing" },
   ],
 
   DOCTOR: [
@@ -56,7 +56,7 @@ const navigation: Record<
     { label: "My Appointments", path: "/patient/appointments" },
     { label: "Medical Records", path: "/patient/medical-records" },
     { label: "Prescriptions", path: "/patient/prescriptions" },
-    { label: "Billing", path: "/patient/billing" },
+    // { label: "Billing", path: "/patient/billing" },
   ],
 };
 
