@@ -7,7 +7,8 @@ import {
   getDoctorPrescriptions,
   getPrescriptionById,
   updatePrescription,
-  cancelPrescription
+  cancelPrescription,
+  getAllPrescriptions
 } from "../services/prescription.service.js";
 
 // Create a prescription
@@ -257,6 +258,27 @@ export async function cancelPrescriptionController(
       message: error instanceof Error
         ? error.message
         : "Failed to cancel prescription"
+    });
+  }
+}
+
+// Get all prescriptions (Admin)
+export async function getAllPrescriptionsController(
+  req: Request,
+  res: Response
+) {
+  try {
+    const prescriptions = await getAllPrescriptions();
+
+    return res.status(200).json({
+      message: "All prescriptions retrieved successfully",
+      data: prescriptions,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: error instanceof Error
+        ? error.message
+        : "Failed to retrieve prescriptions",
     });
   }
 }

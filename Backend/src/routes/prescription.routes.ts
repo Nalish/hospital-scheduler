@@ -7,7 +7,8 @@ import {
   getDoctorPrescriptionsController,
   getPrescriptionByIdController,
   updatePrescriptionController,
-  cancelPrescriptionController
+  cancelPrescriptionController,
+  getAllPrescriptionsController
 } from "../controllers/prescription.controller.js";
 
 import { authenticate, authorize } from "../middleware/auth.middleware.js";
@@ -47,6 +48,13 @@ router.get(
   "/patient",
   authorize("PATIENT"),
   getPatientPrescriptionsController
+);
+
+// Admin routes
+router.get(
+  "/admin",
+  authorize("ADMIN"),
+  getAllPrescriptionsController
 );
 
 // Patient and doctor can retrieve an individual prescription

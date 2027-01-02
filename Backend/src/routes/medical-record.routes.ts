@@ -6,7 +6,8 @@ import {
   getPatientMedicalRecordsController,
   getDoctorMedicalRecordsController,
   getMedicalRecordByIdController,
-  updateMedicalRecordController
+  updateMedicalRecordController,
+  getAllMedicalRecordsController
 } from "../controllers/medical-record.controller.js";
 
 import {
@@ -52,6 +53,13 @@ router.put(
   "/:id",
   authorize("DOCTOR"),
   updateMedicalRecordController
+);
+
+// Admin views all medical records
+router.get(
+  "/",
+  authorize("ADMIN"),
+  getAllMedicalRecordsController
 );
 
 export default router;

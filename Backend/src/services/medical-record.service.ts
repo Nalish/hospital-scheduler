@@ -289,3 +289,44 @@ export async function updateMedicalRecord(
     }
   });
 }
+
+
+// Get all medical records (Admin)
+export async function getAllMedicalRecords() {
+  return prisma.medicalRecord.findMany({
+    include: {
+      doctor: {
+        include: {
+          user: {
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              email: true,
+            },
+          },
+          department: true,
+        },
+      },
+      appointment: {
+        include: {
+          patient: {
+            include: {
+              user: {
+                select: {
+                  id: true,
+                  firstName: true,
+                  lastName: true,
+                  email: true,
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+}

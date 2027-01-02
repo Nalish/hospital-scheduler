@@ -62,3 +62,11 @@ export const updateMedicalRecord = async (
 
     return response.data.data;
 };
+// Get all medical records (Admin)
+export const getAllMedicalRecords = async (): Promise<MedicalRecord[]> => {
+  const response = await api.get<MedicalRecordsListResponse>(
+    "/medical-records"
+  );
+
+  return response.data.data;
+};

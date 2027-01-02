@@ -72,3 +72,12 @@ export const cancelPrescription = async (
 
     return response.data.data;
 };
+
+// Get all prescriptions (Admin)
+export const getAllPrescriptions = async (): Promise<Prescription[]> => {
+    const response = await api.get<PrescriptionsListResponse>(
+        "/prescriptions/admin"
+    );
+
+    return response.data.data;
+};

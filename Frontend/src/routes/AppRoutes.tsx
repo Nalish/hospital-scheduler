@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 import { Paper, Typography } from "@mui/material";
 import Login from "../pages/auth/Login";
 import DashboardLayout from "../layouts/DasboardLayout";
-import DashboardHome from "../pages/dashboard/DashboardHome";
+// import DashboardHome from "../pages/dashboard/DashboardHome";
 import UsersPage from "../pages/admin/UsersPage";
 import DepartmentsPage from "../pages/admin/DepartmentsPage";
 import DoctorsPage from "../pages/admin/DoctorsPage";
@@ -27,6 +27,8 @@ import DoctorAvailabilityPage from "../pages/doctor/DoctorAvailabilityPage";
 import DoctorMedicalRecordsPage from "../pages/doctor/DoctorMedicalRecordsPage";
 import DoctorPrescriptionsPage from "../pages/doctor/DoctorPrescriptionsPage";
 import AdminDashboardPage from "../pages/admin/AdminDashboardPage";
+import AdminMedicalRecordsPage from "../pages/admin/AdminMedicalRecordsPage";
+import AdminPrescriptionsPage from "../pages/admin/AdminPrescriptionsPage";
 
 
 type UserRole = "ADMIN" | "DOCTOR" | "PATIENT";
@@ -57,15 +59,15 @@ function ProtectedRoute({
   return <>{children}</>;
 }
 
-function DashboardPage({ role }: { role: UserRole }) {
-  return (
-    <ProtectedRoute allowedRole={role}>
-      <DashboardLayout role={role}>
-        <DashboardHome role={role} />
-      </DashboardLayout>
-    </ProtectedRoute>
-  );
-}
+// function DashboardPage({ role }: { role: UserRole }) {
+//   return (
+//     <ProtectedRoute allowedRole={role}>
+//       <DashboardLayout role={role}>
+//         <DashboardHome role={role} />
+//       </DashboardLayout>
+//     </ProtectedRoute>
+//   );
+// }
 
 function ModulePlaceholder({ role }: { role: UserRole }) {
   const { section } = useParams();
@@ -178,6 +180,26 @@ function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route
+    path="/admin/medical-records"
+    element={
+        <ProtectedRoute allowedRole="ADMIN">
+            <DashboardLayout role="ADMIN">
+                <AdminMedicalRecordsPage />
+            </DashboardLayout>
+        </ProtectedRoute>
+    }
+/>
+ <Route
+    path="/admin/prescriptions"
+    element={
+        <ProtectedRoute allowedRole="ADMIN">
+            <DashboardLayout role="ADMIN">
+                <AdminPrescriptionsPage />
+            </DashboardLayout>
+        </ProtectedRoute>
+    }
+/>
 
       <Route
         path="/doctor/prescriptions"

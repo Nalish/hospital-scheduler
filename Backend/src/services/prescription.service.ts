@@ -299,3 +299,12 @@ export async function cancelPrescription(
     include: prescriptionInclude
   });
 }
+// Get all prescriptions (Admin)
+export async function getAllPrescriptions() {
+  return prisma.prescription.findMany({
+    include: prescriptionInclude,
+    orderBy: {
+      createdAt: "desc",
+    },
+  });
+}

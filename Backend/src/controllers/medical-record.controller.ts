@@ -6,7 +6,8 @@ import {
   getPatientMedicalRecords,
   getDoctorMedicalRecords,
   getMedicalRecordById,
-  updateMedicalRecord
+  updateMedicalRecord,
+  getAllMedicalRecords
 } from "../services/medical-record.service.js";
 
 // Create a medical record
@@ -207,6 +208,26 @@ export async function updateMedicalRecordController(
       message: error instanceof Error
         ? error.message
         : "Failed to update medical record"
+    });
+  }
+}
+// Admin views all medical records
+export async function getAllMedicalRecordsController(
+  req: Request,
+  res: Response
+) {
+  try {
+    const records = await getAllMedicalRecords();
+
+    return res.status(200).json({
+      message: "Medical records retrieved successfully",
+      data: records
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: error instanceof Error
+        ? error.message
+        : "Failed to retrieve medical records"
     });
   }
 }
